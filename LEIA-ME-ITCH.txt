@@ -1,0 +1,30 @@
+Crônicas de Valdria — Vortice
+=============================
+
+Jogar online (qualquer PC / celular)
+------------------------------------
+https://pietrocaldassilva.github.io/cronicas-de-valdria/
+
+Código público: https://github.com/pietrocaldassilva/cronicas-de-valdria
+
+Como jogar local
+----------------
+1. Abra index.html no navegador (Chrome, Edge ou Firefox).
+2. Ou sirva a pasta com um servidor local, se preferir.
+
+Controles
+---------
+- Mouse / toque nos botões
+- WASD anda, Shift corre, E interage
+- Esc: pausa
+- Em batalha: 1 atacar, 2 habilidade, 3 item, 4 trocar, 5 fugir
+
+O que tem nesta versão
+----------------------
+- Jornada fechada (Brumalva, Bosque Névoa, Campo, Ruínas, Minas, Castelo Aerion)
+- Combate por turnos, criaturas com evolução, lojas, power-ups
+- Menu, pausa, configurações (som, gráfico, idioma PT/EN)
+- Salvamento no navegador + exportar/importar + PWA no celular
+
+Estúdio: Vortice
+Jogo: Crônicas de Valdria

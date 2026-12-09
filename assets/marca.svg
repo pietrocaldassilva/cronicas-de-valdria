@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="marca-titulo marca-desc">
+  <title id="marca-titulo">Vortice</title>
+  <desc id="marca-desc">Símbolo Vortice: V ligado a um vórtice ciano.</desc>
+  <defs>
+    <linearGradient id="m-ciano" x1="20%" y1="15%" x2="80%" y2="85%">
+      <stop offset="0%" stop-color="#9FE3F5"/>
+      <stop offset="55%" stop-color="#5BC8E8"/>
+      <stop offset="100%" stop-color="#2FA8C9"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#10141a"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(8 10) scale(0.88)">
+    <path d="M14 18 L40 100" stroke="#f1f0eb" stroke-width="12"/>
+    <path d="M40 100 C54 86 62 68 66 52 C70 36 80 26 96 22" stroke="#f1f0eb" stroke-width="12"/>
+    <path d="M96 30 C74 30 58 46 58 66 C58 88 74 104 96 104 C118 104 134 88 134 66 C134 50 122 36 106 30"
+          stroke="url(#m-ciano)" stroke-width="12"/>
+    <path d="M96 22 C112 16 128 22 136 36 C144 50 140 68 126 78 C114 86 98 82 92 68 C88 58 96 46 110 44 C120 42 128 50 126 60 C124 68 116 72 108 68"
+          stroke="#f1f0eb" stroke-width="9"/>
+    <circle cx="110" cy="62" r="4.5" fill="#f1f0eb" stroke="none"/>
+  </g>
+</svg>

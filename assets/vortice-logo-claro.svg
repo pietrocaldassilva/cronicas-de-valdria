@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 160" role="img" aria-labelledby="vt-title vt-desc">
+  <title id="vt-title">Vortice</title>
+  <desc id="vt-desc">Logotipo Vortice em versão clara para fundos escuros.</desc>
+  <defs>
+    <linearGradient id="vt-ciano" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#B7EDF8"/>
+      <stop offset="50%" stop-color="#6FD0EC"/>
+      <stop offset="100%" stop-color="#3BB4D4"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke="#f1f0eb" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 28 L72 132"/>
+    <path d="M116 28 L72 132 C86 132 104 124 118 112"/>
+  </g>
+
+  <g fill="none" stroke="url(#vt-ciano)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M204 48
+             C176 48 156 68 156 92
+             C156 116 176 136 204 136
+             C232 136 252 116 252 92
+             C252 74 240 58 222 52"/>
+    <path d="M222 52
+             C210 46 194 50 186 62
+             C178 74 184 90 198 96
+             C210 101 222 94 224 82
+             C226 72 218 64 208 66"/>
+  </g>
+
+  <g fill="#f1f0eb" font-family="Segoe UI, Arial Black, Arial, Helvetica, sans-serif" font-size="78" font-weight="800" letter-spacing="8">
+    <text x="278" y="112">RTICE</text>
+  </g>
+</svg>

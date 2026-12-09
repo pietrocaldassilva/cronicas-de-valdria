@@ -1,0 +1,20 @@
+{
+  "name": "Crônicas de Valdria",
+  "short_name": "Valdria",
+  "description": "RPG de pactos no estilo criatura — você treina, elas lutam.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a221c",
+  "theme_color": "#1a221c",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "assets/marca.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

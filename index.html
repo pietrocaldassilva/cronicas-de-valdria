@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a221c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="RPG de pactos no estilo criatura — você treina, elas lutam. Jogue no celular ou no PC.">
+  <title>Crônicas de Valdria — Vortice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/marca.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/marca.svg">
+  <link rel="stylesheet" href="css/jogo.css">
+</head>
+<body class="em-titulo">
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <div id="erro-fatal" hidden role="alert"></div>
+  <header class="topo">
+    <div class="marca-mini">
+      <img src="assets/marca.svg" alt="Vortice" width="40" height="40">
+      <div>
+        <p class="sobretitulo">Vortice</p>
+        <p class="titulo-jogo">Crônicas de Valdria</p>
+      </div>
+    </div>
+    <div class="topo-acoes">
+      <button type="button" id="btn-pause" data-i18n="ui.pause" hidden>Pausa</button>
+      <button type="button" id="btn-som" data-i18n="ui.somLigado">Som: ligado</button>
+      <button type="button" id="btn-ajuda" data-i18n="ui.ajuda">Ajuda</button>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section id="tela-titulo" class="tela-menu tela-titulo">
+      <div class="titulo-palco">
+        <div class="titulo-brilho" aria-hidden="true"></div>
+        <img class="titulo-logo" src="assets/vortice-logo-claro.svg" alt="Vortice">
+        <div class="hk-ornamento grande"></div>
+        <h1 class="hk-titulo titulo-nome">Crônicas de Valdria</h1>
+        <div class="hk-ornamento grande invertido"></div>
+        <p class="legenda titulo-tagline" data-i18n="legenda.titulo">RPG de pactos no estilo criatura — você treina, elas lutam.</p>
+        <p class="titulo-sinopse">O reino acorda com pó branco nas pontes. Você não empunha a lâmina: firma pactos e manda criaturas à frente.</p>
+        <p id="aviso-titulo" role="status"></p>
+        <div class="hk-menu-lista menu-titulo">
+          <button type="button" id="btn-nova" data-i18n="ui.nova">Nova jornada</button>
+          <button type="button" id="btn-continuar" data-i18n="ui.continuar">Continuar</button>
+          <button type="button" id="btn-mobile" data-i18n="ui.jogarMobile">Jogar mobile</button>
+          <button type="button" id="btn-slots">Slots / arquivo</button>
+          <button type="button" id="btn-config" data-i18n="ui.config">Configurações</button>
+          <button type="button" id="btn-creditos" data-i18n="ui.creditos">Créditos</button>
+          <button type="button" id="btn-sair" data-i18n="ui.sair">Sair</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tela-intro" class="tela-menu" hidden>
+      <div class="titulo-palco intro-palco">
+        <p class="sobretitulo">Episódio 1</p>
+        <div class="hk-ornamento"></div>
+        <h1 class="hk-titulo">O pacto rachado</h1>
+        <div class="intro-lista">
+          <p>Valdria é um reino de pontes de pedra, feiras de lã e poços frios. O selo sob Aerion prendia a Cinza-Mãe — não por ódio, por acordo. Há sete noites, rachou.</p>
+          <p>Aqui quem viaja não luta no lugar da criatura. Firma pacto, escolhe o primeiro companheiro e manda o bicho à frente. A erva alta engole gente sem vínculo.</p>
+          <p>Em Brumalva, a anciã Maela espera. O caminho não é atalho: bosque e memória, campo e matilha, Thalos e o arquivo, as minas, o castelo. Três fragmentos. Uma respiração no poço. Tempo para o reino.</p>
+        </div>
+        <div class="hk-menu-lista menu-titulo">
+          <button type="button" id="btn-intro-seguir">Seguir</button>
+          <button type="button" id="btn-intro-pular">Pular introdução</button>
+          <button type="button" id="btn-intro-voltar">Voltar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tela-nome" class="tela-menu" hidden>
+      <div class="titulo-palco intro-palco">
+        <div class="hk-ornamento"></div>
+        <h1 class="hk-titulo">Como devem chamá-lo?</h1>
+        <form id="form-nome" class="form-nome">
+          <label for="campo-nome">Nome do treinador</label>
+          <input id="campo-nome" name="nome" type="text" maxlength="18" required autocomplete="nickname" placeholder="Seu nome">
+          <fieldset class="diff-escolha">
+            <legend>Dificuldade</legend>
+            <div class="diff-grade" role="radiogroup" aria-label="Dificuldade da jornada">
+              <label class="diff-card">
+                <input type="radio" name="dificuldade" value="facil">
+                <strong>Fácil</strong>
+                <span>Inimigos brandos · mais XP e moedas · fuga mais fácil</span>
+              </label>
+              <label class="diff-card">
+                <input type="radio" name="dificuldade" value="normal" checked>
+                <strong>Normal</strong>
+                <span>Equilíbrio clássico de Valdria</span>
+              </label>
+              <label class="diff-card">
+                <input type="radio" name="dificuldade" value="dificil">
+                <strong>Difícil</strong>
+                <span>Inimigos duros · IA agressiva · erva alta mais perigosa</span>
+              </label>
+            </div>
+            <p id="diff-resumo" class="diff-resumo">Equilíbrio clássico de Valdria.</p>
+          </fieldset>
+          <p id="aviso-nome" role="status"></p>
+          <div class="hk-menu-lista menu-titulo">
+            <button type="submit">Começar a jornada</button>
+            <button type="button" id="btn-nome-voltar">Voltar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="tela-overworld" hidden>
+      <div class="ow-wrap">
+        <div class="ow-palco">
+          <canvas id="mapa-canvas" width="400" height="220" aria-label="Mapa do reino"></canvas>
+          <div class="hk-hud" id="hk-hud">
+            <div class="hk-vaso-wrap"><div class="hk-vaso" id="hk-vaso" role="img"></div></div>
+            <div class="hk-hud-dir">
+              <div class="hk-mascaras" id="hk-mascaras" role="img"></div>
+              <div class="hk-moedas" title="Moedas"><span class="hk-moeda" aria-hidden="true"></span><span id="hud-ouro" aria-live="polite">0</span></div>
+              <div class="hk-hora" id="hud-hora" title="Hora do dia">Dia</div>
+              <div class="hk-diff" id="hud-diff" title="Dificuldade" hidden></div>
+              <div class="hk-grupo" id="hk-grupo" aria-label="Grupo"></div>
+            </div>
+          </div>
+          <div class="hk-atalhos">
+            <button type="button" id="btn-hk-mapa"><kbd>M</kbd> <span>Mapa</span></button>
+            <button type="button" id="btn-hk-inventario"><kbd>I</kbd> <span>Inventário</span></button>
+            <button type="button" id="btn-hk-menu"><kbd>Esc</kbd> <span>Menu</span></button>
+          </div>
+          <div id="ow-banner" class="ow-banner" aria-live="polite"></div>
+          <button type="button" id="ow-prompt" class="ow-prompt" hidden><kbd>E</kbd> <span></span></button>
+          <div id="touch-pad" class="touch-pad" hidden aria-label="Controles touch">
+            <div class="touch-stick" id="touch-stick" role="application" aria-label="Joystick de movimento">
+              <div class="touch-stick-base" aria-hidden="true"></div>
+              <div class="touch-stick-knob" id="touch-stick-knob" aria-hidden="true"></div>
+            </div>
+            <div class="touch-acoes" role="group" aria-label="Ações">
+              <button type="button" class="touch-btn touch-sec" id="touch-menu" aria-label="Menu">Menu</button>
+              <button type="button" class="touch-btn touch-sec" id="touch-correr" aria-label="Correr">Correr</button>
+              <button type="button" class="touch-btn touch-pri" id="touch-acao" aria-label="Interagir">Ação</button>
+            </div>
+          </div>
+          <p id="aviso" class="hk-aviso" role="status"></p>
+          <div id="hk-tutorial" class="hk-tutorial" hidden aria-live="polite">
+            <div class="hk-tut-teclas"></div>
+            <p class="hk-tut-texto"></p>
+            <div class="hk-ornamento"></div>
+            <p class="hk-tut-dica"></p>
+            <button type="button" id="hk-tut-pular" class="hk-tut-pular">Pular tutorial</button>
+          </div>
+          <div id="hk-lore" class="hk-lore" hidden tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="hk-lore-titulo">
+            <div class="hk-lore-faixa">
+              <h2 id="hk-lore-titulo" class="hk-titulo"></h2>
+              <div class="hk-ornamento"></div>
+              <div id="hk-lore-texto" class="hk-lore-texto"></div>
+              <p class="hk-lore-fechar"><kbd>E</kbd> continuar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tela-jogo" hidden>
+      <div class="layout">
+        <div>
+          <div class="mapa" aria-label="Mapa do reino">
+            <div class="mapa-nos" id="mapa-nos">
+              <button type="button" data-mapa="pedralva">Brumalva</button>
+              <button type="button" data-mapa="mata">Bosque Névoa</button>
+              <button type="button" data-mapa="campo">Campo de Valdria</button>
+              <button type="button" data-mapa="costa">Costa das Brumas</button>
+              <button type="button" data-mapa="ruinas">Ruínas de Thalos</button>
+              <button type="button" data-mapa="minas">Minas do Eco</button>
+              <button type="button" data-mapa="castelo">Castelo Aerion</button>
+            </div>
+          </div>
+          <article class="pergaminho" id="cena" aria-live="polite"></article>
+        </div>
+        <aside class="lateral" id="painel" aria-label="Missão e grupo"></aside>
+      </div>
+      <p id="aviso-legado" role="status"></p>
+      <div class="barra-jogo">
+        <button type="button" id="btn-voltar-overworld" class="acao-principal">Voltar ao mapa</button>
+      </div>
+    </section>
+
+    <section id="tela-batalha" hidden>
+      <div class="batalha-corpo">
+        <div class="batalha-topo">
+          <h2 id="batalha-titulo">Batalha</h2>
+          <button type="button" id="btn-pause-batalha" data-i18n="ui.pause">Pausa</button>
+        </div>
+        <p id="afinidade-dica" class="afinidade-dica" hidden></p>
+        <p id="batalha-mira" class="batalha-mira" hidden aria-live="polite"></p>
+        <div id="arena">
+          <div class="fileira" id="lado-inimigos" aria-label="Inimigos — clique para escolher quem recebe o golpe"></div>
+          <div class="fileira" id="lado-aliados" aria-label="Equipe — clique para escolher quem ataca"></div>
+        </div>
+      </div>
+      <div class="batalha-rodape pk-ui">
+        <div class="pk-painel">
+          <div class="pk-fala" aria-live="polite">
+            <p id="vez" class="pk-pergunta"></p>
+            <p id="hab-detalhe" class="hab-detalhe" hidden></p>
+            <ol id="log" class="pk-log" aria-live="polite"></ol>
+          </div>
+          <div class="pk-comandos">
+            <div id="acoes-batalha" class="pk-grade" role="group" aria-label="Comandos de batalha"></div>
+            <div id="pk-info" class="pk-info" hidden></div>
+          </div>
+        </div>
+        <button type="button" id="btn-pular" hidden>Mostrar tudo</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <div class="hk-ornamento grande"></div>
+      <h2 id="modal-titulo" class="hk-titulo"></h2>
+      <div id="modal-corpo"></div>
+      <div class="acoes modal-acoes">
+        <button type="button" id="modal-fechar" class="hk-acao" data-i18n="ui.fechar">Fechar</button>
+      </div>
+      <div class="hk-ornamento grande invertido"></div>
+    </div>
+  </div>
+
+  <div id="mapa-mundo" class="rm-overlay" hidden>
+    <div class="rm-caixa" role="dialog" aria-modal="true" aria-labelledby="rm-titulo">
+      <div class="hk-ornamento grande"></div>
+      <h2 id="rm-titulo" class="hk-titulo">Mapa de Valdria</h2>
+      <div class="rm-corpo">
+        <div id="rm-palco" class="rm-palco" aria-label="Mapa do reino"></div>
+        <div class="rm-lado">
+          <div id="rm-lista" class="rm-lista" role="listbox" aria-label="Regiões"></div>
+          <div id="rm-detalhe" class="rm-detalhe"></div>
+        </div>
+      </div>
+      <div class="rm-rodape">
+        <span><kbd>M</kbd> ou <kbd>Esc</kbd> fechar</span>
+        <button type="button" id="rm-fechar" class="hk-acao">Fechar</button>
+      </div>
+      <div class="hk-ornamento grande invertido"></div>
+    </div>
+  </div>
+
+  <div id="overlay-pause" class="hk-menu" hidden>
+    <div class="hk-menu-caixa" role="dialog" aria-modal="true" aria-labelledby="pause-titulo">
+      <div class="hk-ornamento grande"></div>
+      <h2 id="pause-titulo" class="hk-titulo" data-i18n="ui.pause">Pausa</h2>
+      <p id="pause-diff" class="pause-diff" hidden></p>
+      <div class="hk-menu-lista" id="pause-lista">
+        <button type="button" id="pause-continuar" data-i18n="ui.continuarJogo">Continuar</button>
+        <button type="button" id="pause-mapa">Mapa do reino</button>
+        <button type="button" id="pause-inventario">Inventário</button>
+        <button type="button" id="pause-encantamentos">Encantamentos</button>
+        <button type="button" id="pause-aparencia">Aparência</button>
+        <button type="button" id="pause-loja" data-i18n="ui.loja" hidden>Loja</button>
+        <button type="button" id="pause-salvar">Salvar e carregar</button>
+        <button type="button" id="pause-config" data-i18n="ui.config">Configurações</button>
+        <button type="button" id="pause-ajuda" data-i18n="ui.ajuda">Ajuda</button>
+        <button type="button" id="pause-titulo-btn" data-i18n="ui.titulo">Voltar ao título</button>
+      </div>
+      <div class="hk-ornamento grande invertido"></div>
+      <p class="hk-menu-dica"><kbd>↑</kbd><kbd>↓</kbd> escolher · <kbd>Enter</kbd> confirmar · <kbd>Esc</kbd> voltar</p>
+    </div>
+  </div>
+
+  <div id="aparencia" class="hk-inv hk-aparencia" hidden role="dialog" aria-modal="true" aria-labelledby="ap-titulo">
+    <div class="hk-inv-moldura hk-ap-moldura">
+      <div class="hk-ornamento grande"></div>
+      <h2 id="ap-titulo" class="hk-titulo">Aparência</h2>
+      <div class="hk-ap-corpo">
+        <div class="hk-ap-previa">
+          <canvas id="ap-canvas" width="176" height="220" aria-label="Prévia do personagem"></canvas>
+          <div id="ap-dirs" class="hk-ap-dirs"></div>
+          <p id="ap-equip" class="hk-det-cat"></p>
+        </div>
+        <div id="ap-opcoes" class="hk-ap-opcoes"></div>
+      </div>
+      <div class="hk-ap-acoes">
+        <button type="button" id="ap-aleatorio" class="hk-acao">Aleatório</button>
+        <button type="button" id="ap-cancelar" class="hk-acao">Cancelar</button>
+        <button type="button" id="ap-confirmar" class="hk-acao principal">Pronto</button>
+      </div>
+      <div class="hk-inv-rodape">
+        <span><kbd>↑</kbd><kbd>↓</kbd> escolher parte</span>
+        <span><kbd>←</kbd><kbd>→</kbd> mudar</span>
+        <span><kbd>R</kbd> aleatório</span>
+        <span><kbd>Enter</kbd> confirmar</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="encantamentos" class="hk-inv hk-encantamentos" hidden role="dialog" aria-modal="true" aria-labelledby="enc-titulo">
+    <div class="hk-inv-moldura enc-moldura">
+      <div class="hk-ornamento grande"></div>
+      <h2 id="enc-titulo" class="hk-titulo">Encantamentos</h2>
+      <p class="enc-intro">A cada nível das criaturas você ganha moedas de encantamento. Gaste aqui em saúde, dano e outros bônus permanentes da jornada.</p>
+      <p class="enc-saldo-linha">Moedas de encantamento: <strong id="enc-saldo">0</strong> ✦</p>
+      <div id="enc-lista" class="enc-lista"></div>
+      <div class="hk-inv-rodape">
+        <span>Bônus valem para todo o pacto</span>
+        <button type="button" id="enc-fechar"><kbd>Esc</kbd> fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="inventario" class="hk-inv" hidden role="dialog" aria-modal="true" aria-labelledby="inv-titulo">
+    <div class="hk-inv-moldura">
+      <div class="hk-inv-topo">
+        <button type="button" id="inv-ant" class="hk-troca" aria-label="Aba anterior"><kbd>Q</kbd></button>
+        <nav id="inv-abas" class="hk-abas" role="tablist"></nav>
+        <button type="button" id="inv-prox" class="hk-troca" aria-label="Próxima aba"><kbd>R</kbd></button>
+      </div>
+      <div class="hk-ornamento grande"></div>
+      <h2 id="inv-titulo" class="hk-titulo" tabindex="-1">Inventário</h2>
+      <div id="inv-corpo" class="hk-inv-corpo"></div>
+      <div class="hk-inv-rodape">
+        <span><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> escolher</span>
+        <span><kbd>Enter</kbd> usar</span>
+        <span><kbd>Q</kbd><kbd>R</kbd> abas</span>
+        <button type="button" id="inv-fechar"><kbd>I</kbd> fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay-config" class="modal" hidden>
+    <div class="modal-caixa modal-larga" role="dialog" aria-modal="true" aria-labelledby="config-titulo">
+      <div class="hk-ornamento grande"></div>
+      <h2 id="config-titulo" class="hk-titulo" data-i18n="ui.config">Configurações</h2>
+      <div class="cfg-grade">
+        <label><span data-i18n="ui.volume">Volume dos efeitos</span><input id="cfg-volume" type="range" min="0" max="100" value="80"></label>
+        <label><span data-i18n="ui.volumeMusica">Volume da música</span><input id="cfg-volume-musica" type="range" min="0" max="100" value="55"></label>
+        <label class="cfg-check"><input id="cfg-sfx" type="checkbox" checked> <span data-i18n="ui.sfx">Efeitos sonoros</span></label>
+        <label class="cfg-check"><input id="cfg-musica" type="checkbox" checked> <span data-i18n="ui.musica">Música de fundo</span></label>
+        <label><span data-i18n="ui.qualidade">Qualidade gráfica</span>
+          <select id="cfg-qualidade">
+            <option value="alto" data-i18n="ui.qualidade.alto">Alta</option>
+            <option value="medio" data-i18n="ui.qualidade.medio">Média</option>
+            <option value="baixo" data-i18n="ui.qualidade.baixo">Baixa</option>
+          </select>
+        </label>
+        <label><span data-i18n="ui.escala">Tamanho da interface</span>
+          <select id="cfg-escala">
+            <option value="90">90%</option>
+            <option value="100">100%</option>
+            <option value="110">110%</option>
+          </select>
+        </label>
+        <label><span data-i18n="ui.idioma">Idioma</span>
+          <select id="cfg-idioma">
+            <option value="pt">Português</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <label><span data-i18n="ui.velTexto">Velocidade do texto</span>
+          <select id="cfg-vel">
+            <option value="lento">Lenta</option>
+            <option value="normal">Normal</option>
+            <option value="rapido">Rápida</option>
+          </select>
+        </label>
+        <label><span data-i18n="ui.dificuldade">Dificuldade da jornada</span>
+          <select id="cfg-dificuldade">
+            <option value="facil" data-i18n="ui.diff.facil">Fácil</option>
+            <option value="normal" data-i18n="ui.diff.normal">Normal</option>
+            <option value="dificil" data-i18n="ui.diff.dificil">Difícil</option>
+          </select>
+        </label>
+        <p id="cfg-diff-aviso" class="cfg-diff-aviso">Em jornada ativa, a mudança vale para as próximas batalhas e encontros.</p>
+        <label class="cfg-check"><input id="cfg-dicas" type="checkbox" checked> <span data-i18n="ui.dicas">Dicas e atalhos</span></label>
+        <label class="cfg-check"><input id="cfg-confirmar" type="checkbox" checked> <span data-i18n="ui.confirmar">Confirmar ao sair</span></label>
+        <label class="cfg-check"><input id="cfg-contraste" type="checkbox"> <span data-i18n="ui.contraste">Alto contraste</span></label>
+        <label class="cfg-check"><input id="cfg-motion" type="checkbox"> <span data-i18n="ui.motion">Reduzir movimento</span></label>
+        <label class="cfg-check"><input id="cfg-touch" type="checkbox"> <span>Controles touch (celular)</span></label>
+      </div>
+      <div class="acoes modal-acoes">
+        <button type="button" id="cfg-tela-cheia" class="hk-acao" data-i18n="ui.telaCheia">Tela cheia</button>
+        <button type="button" id="cfg-salvar" class="hk-acao principal">Aplicar</button>
+        <button type="button" id="cfg-fechar" class="hk-acao" data-i18n="ui.fechar">Fechar</button>
+      </div>
+      <div class="hk-ornamento grande invertido"></div>
+    </div>
+  </div>
+
+  <div id="ajuda-fonte" hidden>
+    <p>Você é o treinador: as criaturas lutam. No PC: WASD ou setas, Shift corre, E interage, Tab troca a criatura, Esc pausa. No menu inicial, Jogar mobile liga o joystick na tela e entra na jornada. No celular: arraste o joystick para andar (empurre fundo para correr), use Ação e Menu. Dá para entrar nas casas pela porta (ande nela ou use E). No início há um tutorial pulável. Erva alta pode iniciar combate. Há música e efeitos; ajuste em Configurações.</p>
+    <p>A jornada principal pede ordem: fragmento no santuário, memória no círculo de raízes (abre o campo), matilha com Orna, Sentinela em Thalos, arquivo das ruínas (abre as minas), Eco de Pedra, salão de Aerion e Guardião da Cinza. Há missões laterais (Bram, Nessa, Davi, Iria, Elias), pactos e placas de lore.</p>
+    <p>Encantamentos: a cada nível que uma criatura sobe, você ganha uma moeda de encantamento (✦). No menu Pausa → Encantamentos (ou aba Encantos no inventário), gaste em Vitalidade, Fio cortante, Casca rúnica, Selo vivo, Fôlego antigo e Passo leve. Os bônus valem para todo o pacto na jornada.</p>
+    <p>O jogo salva sozinho (autosave) e também em 3 slots manuais no menu Pausa → Salvar. Dá para exportar/importar um arquivo JSON.</p>
+    <p>Em batalha: atacar, habilidade, item, power-up, trocar e fugir. Cada habilidade tem estilo (Fogo, Gelo, Natureza, Luz, Sombra, Arcano). Super eficaz causa o dobro; pouco eficaz, metade. Golpe do mesmo estilo da criatura ainda ganha bônus.</p>
+    <p>Placar de estilos: Fogo → Gelo e Natureza. Gelo → Natureza e Sombra. Natureza → Sombra e Arcano. Luz → Sombra e Gelo. Sombra → Luz e Arcano. Arcano → Luz e Fogo.</p>
+    <p>Moedas compram itens nas lojas. Pactos trazem novas criaturas (máximo 6 na equipe; o resto vai ao Armazém do Pacto em Brumalva). Equipamento do treinador fortalece a equipe.</p>
+    <p>Na equipe (G ou inventário), escolha um companheiro principal: ele recebe +50% de experiência nas vitórias. O primeiro pacto começa como principal; dá para trocar a qualquer hora.</p>
+    <p>Na nova jornada escolha a dificuldade: Fácil (inimigos mais fracos e mais recompensa), Normal (equilíbrio) ou Difícil (inimigos reforçados, IA agressiva e encontros mais densos). Dá para ajustar depois em Configurações.</p>
+    <p>No nível 5 e no 10 as criaturas evoluem: mudam de nome, ficam maiores na aparência e ganham poder — como em jornadas de criaturas famosas.</p>
+    <p>Na batalha: Lutar · Bolsa · Quem ataca · Fugir. Escolha quem ataca (clique no aliado ou no botão Quem ataca — não gasta turno). Em Lutar, escolha o golpe e depois quem recebe (botão ou clique na carta). Clique num inimigo também abre a escolha de alvo. Atalhos: 1–4 e Esc. No overworld: M mapa, I inventário, B bolsa, G equipe, J diário, C códice.</p>
+    <p>Vasos do pacto (e variantes de bruma/selo) capturam inimigos comuns em batalha — quanto mais ferido, maior a chance. Chefes não entram no vaso. Se a espécie já estiver na equipe ou no armazém, o pacto é recusado. Compre vasos na praça ou no mercador do véu; às vezes caem após a luta.</p>
+    <p>Som: o navegador só libera áudio depois do primeiro clique. Se estiver mudo, use o botão Som no topo ou Configurações (efeitos e música).</p>
+  </div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/equipe.js"></script>
+  <script src="js/dificuldade.js"></script>
+  <script src="js/mapa.js"></script>
+  <script src="js/mapa-mundo.js"></script>
+  <script src="js/loja.js"></script>
+  <script src="js/encantamentos.js"></script>
+  <script src="js/salvar.js"></script>
+  <script src="js/batalha.js"></script>
+  <script src="js/mundo.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/pixel.js"></script>
+  <script src="js/npcs.js"></script>
+  <script src="js/overworld.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/inventario.js"></script>
+  <script src="js/aparencia.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/mobile.js"></script>
+  <script src="js/jogo.js"></script>
+</body>
+</html>
